@@ -11,6 +11,8 @@ var fullscreen := false
 var vsync := true
 var start_hour := 16.5          # time of day for a new game
 var new_game := false           # set by the start menu
+var skin := 0                   # which scooter + rider
+const SKINS := [["Курьер (жёлтый)", "res://models/courier_scooter.glb"], ["Чёрно-зелёный", "res://models/scooter_rider.glb"]]
 
 
 func _ready() -> void:
@@ -21,6 +23,7 @@ func _ready() -> void:
 		vsync = cf.get_value("graphics", "vsync", vsync)
 		master_volume = cf.get_value("audio", "master", master_volume)
 		start_hour = cf.get_value("game", "start_hour", start_hour)
+		skin = clampi(cf.get_value("game", "skin", skin), 0, SKINS.size() - 1)
 	apply()
 
 
@@ -31,6 +34,7 @@ func save() -> void:
 	cf.set_value("graphics", "vsync", vsync)
 	cf.set_value("audio", "master", master_volume)
 	cf.set_value("game", "start_hour", start_hour)
+	cf.set_value("game", "skin", skin)
 	cf.save(PATH)
 
 

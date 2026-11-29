@@ -44,7 +44,7 @@
   - 237 лодок-лонгтейлов у берега, 9 паромов у длинных пирсов.
   - Водопады с падающей водой.
 - **Звук.** Мотор, гудок и фоновые звуки: прибой, цикады, ночные сверчки, шум города. Всё синтезировано, без чужих записей.
-- **Модели из Blender:** скутер и водитель в чёрно-зелёной экипировке, растения, достопримечательности, заправка, магазин, транспорт, пляжные вещи.
+- **Модели из Blender:** курьерский скутер (жёлтый, с коробом FAST DELIVERY, курьер в шлеме и с рюкзаком) и запасной чёрно-зелёный, выбор в настройках; растения, достопримечательности, заправка, магазин, транспорт, пляжные вещи.
 
 ## Меню
 - **Стартовое меню:**
@@ -93,6 +93,7 @@ python3 tools/make_sounds.py sounds/              # звуки
 python3 tools/blender/make_leaf_textures.py tools/blender/tex
 blender -b -P tools/blender/make_vegetation.py -- models/vegetation.glb
 blender -b -P tools/blender/make_landmarks.py -- models/landmarks.glb
+blender -b -P tools/blender/make_courier.py -- models/courier_scooter.glb
 blender -b -P tools/blender/make_scooter_rider.py -- models/scooter_rider.glb
 blender -b -P tools/blender/make_pois.py -- models/pois.glb
 blender -b -P tools/blender/make_vehicles.py -- models/vehicles.glb

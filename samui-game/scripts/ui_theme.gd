@@ -142,6 +142,15 @@ static func settings_panel(on_back: Callable, on_quality := Callable()) -> Contr
 		Settings.start_hour = hours[i][0]
 		Settings.save())
 	box.add_child(th)
+	var sk := OptionButton.new()
+	for item in Settings.SKINS:
+		sk.add_item("Скутер: " + item[0])
+	sk.selected = Settings.skin
+	sk.custom_minimum_size = Vector2(420, 50)
+	sk.item_selected.connect(func(i):
+		Settings.skin = i
+		Settings.save())
+	box.add_child(sk)
 	box.add_child(button("← Назад", on_back, 420))
 	return box
 

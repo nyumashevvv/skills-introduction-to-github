@@ -40,8 +40,8 @@ const BRAKE := 14.0
 
 
 func _ready() -> void:
-	# scooter + rider modelled in Blender (tools/blender/make_scooter_rider.py)
-	model = load("res://models/scooter_rider.glb").instantiate()
+	# scooter + rider modelled in Blender (tools/blender/make_courier.py, make_scooter_rider.py)
+	model = load(Settings.SKINS[Settings.skin][1]).instantiate()
 	add_child(model)
 	wheel_front = model.find_child("WheelFront", true, false)
 	wheel_rear = model.find_child("WheelRear", true, false)
